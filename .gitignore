@@ -1,0 +1,8 @@
+.venv/
+.venv\
+node_modules/
+script_served.js
+*.log
+__pycache__/
+.DS_Store
+.env

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qubiqs</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <meta name="description" content="Challenge yourself with Qubiqs - Interactive quizzes across multiple categories">
+    <meta property="og:title" content="Qubiqs">
+    <meta property="og:description" content="Test your knowledge with our interactive quiz platform">
+    <meta property="og:type" content="website">
+</head>
+<body class="dark-theme">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>Qubiqs</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active" data-section="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#categories" class="nav-link" data-section="categories">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="#leaderboard" class="nav-link" data-section="leaderboard">
+                    <i class="fas fa-trophy"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="#about" class="nav-link" data-section="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </a>
+            </div>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="sound-toggle" id="sound-toggle" title="Toggle Sound">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Welcome Section -->
+            <section id="welcome-section" class="welcome-section">
+                <div class="welcome-content">
+                    <div class="floating-elements">
+                        <div class="floating-icon"><i class="fas fa-question"></i></div>
+                        <div class="floating-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="floating-icon"><i class="fas fa-brain"></i></div>
+                        <div class="floating-icon"><i class="fas fa-star"></i></div>
+                    </div>
+                    <h1 class="main-title">Qubiqs</h1>
+                    <p class="main-subtitle">Challenge yourself with our comprehensive quiz platform</p>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-question-circle"></i>
+                            <span class="stat-number" data-count="100">0</span>
+                            <span class="stat-label">Questions</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-layer-group"></i>
+                            <span class="stat-number" data-count="5">0</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-medal"></i>
+                            <span class="stat-number" data-count="3">0</span>
+                            <span class="stat-label">Difficulty Levels</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <span class="stat-number" data-count="1000" id="total-players">0</span>
+                            <span class="stat-label">Players</span>
+                        </div>
+                    </div>
+                    <div class="welcome-actions">
+                        <button class="start-quiz-btn" onclick="showCategories()">
+                            <i class="fas fa-play"></i>
+                            Start Quiz
+                        </button>
+                        <button class="quick-start-btn" onclick="quickStart()">
+                            <i class="fas fa-bolt"></i>
+                            Quick Start
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Category Selection -->
+            <section id="category-section" class="category-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Choose Your Challenge</h2>
+                    <p class="section-subtitle">Select a category and difficulty level to begin</p>
+                </div>
+                
+                <div class="difficulty-selector">
+                    <h3>Difficulty Level</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn active" data-difficulty="easy">
+                            <i class="fas fa-seedling"></i>
+                            <span>Easy</span>
+                            <small>10 Questions</small>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="medium">
+                            <i class="fas fa-fire"></i>
+                            <span>Medium</span>
+                            <small>15 Questions</small>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard">
+                            <i class="fas fa-skull"></i>
+                            <span>Hard</span>
+                            <small>20 Questions</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+                <button class="back-btn" onclick="showWelcome()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </button>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz-section" class="quiz-section hidden">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <span class="category-badge" id="current-category"></span>
+                        <span class="difficulty-badge" id="current-difficulty"></span>
+                        <span class="question-counter" id="question-counter">Question 1 of 10</span>
+                    </div>
+                    <div class="quiz-controls-header">
+                        <div class="total-timer" id="total-timer">
+                            <i class="fas fa-hourglass-half"></i>
+                            <span id="total-time">05:00</span>
+                        </div>
+                        <button class="quit-btn" onclick="quitQuiz()">
+                            <i class="fas fa-times"></i>
+                            Quit
+                        </button>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-indicators" id="progress-indicators">
+                        <!-- Progress dots will be generated -->
+                    </div>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="timer-section">
+                        <div class="timer-display">
+                            <i class="fas fa-clock"></i>
+                            <span id="timer">15</span>s
+                        </div>
+                        <div class="timer-bar-container">
+                            <div class="timer-bar" id="timer-bar"></div>
+                        </div>
+                        <div class="score-display">
+                            Score: <span id="current-score">0</span>
+                        </div>
+                    </div>
+
+                    <div class="question-section">
+                        <div class="question-text" id="question-text"></div>
+                        <div class="question-type" id="question-type"></div>
+                    </div>
+
+                    <div class="answers-grid" id="answers-grid"></div>
+
+                    <div class="quiz-navigation">
+                        <button class="nav-btn secondary" id="prev-button" onclick="previousQuestion()">
+                            <i class="fas fa-arrow-left"></i>
+                            Previous
+                        </button>
+                        <button class="nav-btn skip-btn" id="skip-button" onclick="skipQuestion()">
+                            <i class="fas fa-forward"></i>
+                            Skip
+                        </button>
+                        <button class="nav-btn primary" id="next-button">
+                            <span>Next Question</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section hidden">
+                <div class="results-card">
+                    <div class="results-header">
+                        <div class="results-animation">
+                            <i class="fas fa-trophy results-icon"></i>
+                            <div class="confetti"></div>
+                        </div>
+                        <h2>Quiz Complete!</h2>
+                    </div>
+                    <div class="results-content">
+                        <div class="final-score" id="final-score"></div>
+                        <div class="score-breakdown">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Correct Answers:</span>
+                                <span class="breakdown-value" id="correct-answers">0</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Total Questions:</span>
+                                <span class="breakdown-value" id="total-questions">0</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Accuracy:</span>
+                                <span class="breakdown-value" id="accuracy">0%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Time Taken:</span>
+                                <span class="breakdown-value" id="time-taken">0:00</span>
+                            </div>
+                        </div>
+                        <div class="performance-message" id="performance-message"></div>
+                        <div class="achievement-badges" id="achievement-badges"></div>
+                    </div>
+                    <div class="results-actions">
+                        <button class="action-btn primary" onclick="reviewAnswers()">
+                            <i class="fas fa-eye"></i>
+                            Review Answers
+                        </button>
+                        <button class="action-btn secondary" onclick="shareResults()">
+                            <i class="fas fa-share"></i>
+                            Share Results
+                        </button>
+                        <button class="action-btn secondary" onclick="showCategories()">
+                            <i class="fas fa-redo"></i>
+                            Try Again
+                        </button>
+                        <button class="action-btn tertiary" onclick="showWelcome()">
+                            <i class="fas fa-home"></i>
+                            Home
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Review Section -->
+            <section id="review-section" class="review-section hidden">
+                <div class="review-header">
+                    <h2>Answer Review</h2>
+                    <button class="close-review-btn" onclick="showResults()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="review-content" id="review-content">
+                    <!-- Review content will be populated -->
+                </div>
+            </section>
+
+            <!-- Leaderboard Section -->
+            <section id="leaderboard-section" class="leaderboard-section hidden">
+                <div class="section-header">
+                    <h2 class="section-title">Leaderboard</h2>
+                    <p class="section-subtitle">Top performers across all categories</p>
+                </div>
+                <div class="leaderboard-filters">
+                    <select id="leaderboard-category">
+                        <option value="all">All Categories</option>
+                    </select>
+                    <select id="leaderboard-difficulty">
+                        <option value="all">All Difficulties</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                <div class="leaderboard-content" id="leaderboard-content">
+                    <!-- Leaderboard will be populated -->
+                </div>
+                <button class="back-btn" onclick="showWelcome()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </button>
+            </section>
+
+            <!-- About Section -->
+            <section id="about-section" class="about-section hidden">
+                <div class="about-content">
+                    <h2>About Qubiqs</h2>
+                    <div class="about-grid">
+                        <div class="about-card">
+                            <i class="fas fa-target"></i>
+                            <h3>Our Mission</h3>
+                            <p>To make learning fun and engaging through interactive quizzes that challenge and educate users across various topics.</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-users"></i>
+                            <h3>Community</h3>
+                            <p>Join thousands of quiz enthusiasts who are expanding their knowledge and competing for the top spots on our leaderboards.</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Progress Tracking</h3>
+                            <p>Monitor your improvement over time with detailed statistics and achievements that celebrate your learning journey.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="showWelcome()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Share Modal -->
+    <div id="share-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Share Your Results</h3>
+                <button class="modal-close" onclick="closeShareModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="share-text" id="share-text"></div>
+                <div class="share-buttons">
+                    <button class="share-btn twitter" onclick="shareToTwitter()">
+                        <i class="fab fa-twitter"></i>
+                        Twitter
+                    </button>
+                    <button class="share-btn facebook" onclick="shareToFacebook()">
+                        <i class="fab fa-facebook"></i>
+                        Facebook
+                    </button>
+                    <button class="share-btn linkedin" onclick="shareToLinkedIn()">
+                        <i class="fab fa-linkedin"></i>
+                        LinkedIn
+                    </button>
+                    <button class="share-btn copy" onclick="copyResults()">
+                        <i class="fas fa-copy"></i>
+                        Copy Link
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>Quiz Master Pro</span>
+                    </div>
+                    <p class="footer-description">
+                        Enhance your knowledge with our interactive quiz platform. 
+                        Challenge yourself across multiple categories and track your progress.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#leaderboard">Leaderboard</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">General Knowledge</a></li>
+                        <li><a href="#">Science & Technology</a></li>
+                        <li><a href="#">History</a></li>
+                        <li><a href="#">Geography</a></li>
+                        <li><a href="#">Sports</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@quizmasterpro.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Quiz Street, Knowledge City</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Qubiqs. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
